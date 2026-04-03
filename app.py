@@ -5,7 +5,7 @@ import json
 import os
 import re
 from typing import Any
-from urllib.parse import quote_plus
+from urllib.parse import quote
 
 import requests
 import streamlit as st
@@ -114,7 +114,7 @@ def get_secret(name: str, default: str = "") -> str:
 
 
 def build_search_url(marketplace_id: str, query: str) -> str:
-    return MARKETPLACES[marketplace_id]["search_url"].format(query=quote_plus(query))
+    return MARKETPLACES[marketplace_id]["search_url"].format(query=quote(query))
 
 
 def build_data_url(image_bytes: bytes, mime_type: str) -> str:
