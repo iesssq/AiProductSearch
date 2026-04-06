@@ -350,9 +350,9 @@ def render_marketplaces(marketplaces: list[dict[str, Any]]) -> None:
                 )
 
 
-st.set_page_config(page_title="Поиск товара по фото через OpenRouter", layout="wide")
+st.set_page_config(page_title="VexorSearch", layout="wide")
 
-st.title("Поиск товара по фото через OpenRouter")
+st.title("Поиск товара по фото")
 st.write(
     "Приложение анализирует загруженное изображение через OpenRouter и помогает найти похожий товар "
     "на Kaspi, Ozon, Wildberries, Temu и Pinduoduo."
@@ -380,10 +380,7 @@ with st.sidebar:
     )
     st.markdown("---")
     st.caption(
-        "OpenRouter поддерживает изображения по URL и в base64. Здесь используется локальная загрузка файла без публичной ссылки."
-    )
-    st.caption(
-        "Если бесплатный роутер временно не ответит, позже можно заменить модель на другую vision-модель из OpenRouter."
+        "Если бесплатный роутер временно не ответит, подождите немного."
     )
 
 with st.expander("Как это работает"):
@@ -480,3 +477,35 @@ if result:
         st.subheader("Чек-лист перед покупкой")
         for item in checklist:
             st.write(f"- {item}")
+
+st.markdown("""
+<style>
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #0e1117;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    border-top: 1px solid #333;
+}
+.footer a {
+    color: #00c3ff;
+    text-decoration: none;
+    margin: 0 10px;
+}
+</style>
+
+<div class="footer">
+    <a href="https://t.me/iesssq" target="_blank">Telegram</a> |
+    <a href="https://wa.me/7020676931" target="_blank">WhatsApp</a>
+</div>
+""", unsafe_allow_html=True)
+
+
+
+
+
+
